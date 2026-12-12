@@ -178,6 +178,21 @@ A **sort order** is a list of keys, each a `field`, a `function`, or both, with 
 A **filter** is a rule, or a predicate of the whole record: `predicate(row)`, or `predicate(row, argument)` with an
 `argument` type.
 
+### Titles
+
+`title` names the fields that name a record to people, in order:
+
+```json
+"title": ["familyName", "firstName"]
+```
+
+References to the model show them, e.g. when a foreign key is chosen in a form, and the model's records can be
+**searched** by them: the list of records takes a `search` filter, records whose title fields contain the text,
+ignoring case. A model without `title` takes as its title the first text field (`STRING`, `TEXT`) named `name`,
+`title`, `label`, `username`, `displayName` or `fullName`; a model with neither has no title and no search. Every
+model a foreign key refers to should have a title, so that its records can be chosen by name. A filter the model
+names `search` itself takes the place of the search.
+
 ## Target options
 
 `targets` holds options only one target understands, keyed by target name; other targets ignore them. For
