@@ -139,6 +139,7 @@ A **sort definition** (`sortable: true` is `{}`):
 |---|---|
 | `function` | Sort by `function(value, row)` instead of the value |
 | `direction` | Directions clients may sort in: `asc`, `desc` or `both` (default) |
+| `firstDirection` | Direction clients sort in first, e.g. on the first click on a column: `asc` (default) or `desc`, for values where the largest come first; must be allowed by `direction` |
 | `nulls` | Where records without a value go: `first` or `last` |
 
 A **filter definition** has one of `op`, `ops` and `predicate` (`filterable: true` is `{ "op": "=" }`):
