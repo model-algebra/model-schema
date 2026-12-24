@@ -66,7 +66,8 @@
 							"ENUM",
 							"UNION",
 							"JSON",
-							"ARRAY"
+							"ARRAY",
+							"RANGE"
 						]
 					},
 					"description": {
@@ -203,7 +204,24 @@
 				"required": [
 					"name",
 					"type"
-				]
+				],
+				"if": {
+					"properties": {
+						"type": {
+							"const": "RANGE"
+						}
+					}
+				},
+				"then": {
+					"required": [
+						"parameters"
+					],
+					"properties": {
+						"parameters": {
+							"$ref": "#/definitions/rangeParameters"
+						}
+					}
+				}
 			}
 		},
 		"constraints": {
@@ -717,6 +735,42 @@
 				}
 			],
 			"additionalProperties": false
+		},
+		"rangeParameters": {
+			"type": "object",
+			"description": "Parameters of RANGE: the type of both bounds, one whose values are ordered",
+			"properties": {
+				"items": {
+					"type": "object",
+					"properties": {
+						"type": {
+							"type": "string",
+							"enum": [
+								"INT16",
+								"INT32",
+								"INT64",
+								"FLOAT32",
+								"FLOAT64",
+								"DECIMAL",
+								"DATE",
+								"TIME",
+								"DATETIME",
+								"TIMESTAMP",
+								"TIMESTAMP_TZ"
+							]
+						},
+						"parameters": {
+							"type": "object"
+						}
+					},
+					"required": [
+						"type"
+					]
+				}
+			},
+			"required": [
+				"items"
+			]
 		},
 		"modelFilter": {
 			"description": "A filter of the model: a rule, or a predicate of the whole record",

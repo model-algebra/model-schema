@@ -236,6 +236,19 @@
         }
       ],
       "sizeBytes": null
+    },
+    {
+      "name": "RANGE",
+      "class": "container",
+      "parameters": [
+        {
+          "name": "items",
+          "type": "object",
+          "required": true,
+          "description": "Type descriptor of both bounds, a numeric (not BOOLEAN) or date type other than DURATION"
+        }
+      ],
+      "sizeBytes": null
     }
   ]
 }

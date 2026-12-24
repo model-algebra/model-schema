@@ -64,6 +64,16 @@ The canonical types (`canonical-types.json`):
 | | `UNION` | `oneOf`: type descriptors, e.g. `[{ "type": "STRING" }, { "type": "INT32" }]` |
 | | `JSON` | |
 | container | `ARRAY` | `items`: type descriptor of the elements, e.g. `{ "type": "STRING", "parameters": { "length": 20 } }` |
+| | `RANGE` | `items`: type descriptor of both bounds, e.g. `{ "type": "DATE" }` |
+
+A `RANGE` value is `{ "min": …, "max": … }`: both bounds are required and belong to the range, and `min` is not greater
+than `max`. The bounds are of a type whose values have one order everywhere: `INT16`, `INT32`, `INT64`, `FLOAT32`,
+`FLOAT64`, `DECIMAL`, `DATE`, `TIME`, `DATETIME`, `TIMESTAMP` or `TIMESTAMP_TZ`. The constraints `min`, `max`, `enum` and
+`regex` don't apply to ranges.
+
+```json
+{ "name": "period", "type": "RANGE", "parameters": { "items": { "type": "DATE" } } }
+```
 
 The lowercase types `string`, `integer`, `boolean`, `number`, `array`, `object` and `date` are accepted for older
 models.
